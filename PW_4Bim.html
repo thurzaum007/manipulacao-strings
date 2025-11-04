@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Manipulação de Strings - Exemplos</title>
+
+<style>
+    body { font-family: Arial; padding: 20px; }
+    h2 { margin-top: 40px; }
+    button { margin-top: 10px; }
+</style>
+</head>
+
+<body>
+<h1>Manipulação de Strings – Exemplos</h1>
+
+<!-- 1 -->
+<h2>1. length</h2>
+<button onclick="ex1()">Executar</button>
+<p id="out1"></p>
+
+<!-- 2 -->
+<h2>2. concat()</h2>
+<button onclick="ex2()">Executar</button>
+<p id="out2"></p>
+
+<!-- 3 -->
+<h2>3. slice()</h2>
+<button onclick="ex3()">Executar</button>
+<p id="out3"></p>
+
+<!-- 4 -->
+<h2>4. substring()</h2>
+<button onclick="ex4()">Executar</button>
+<p id="out4"></p>
+
+<!-- 5 -->
+<h2>5. substr()</h2>
+<button onclick="ex5()">Executar</button>
+<p id="out5"></p>
+
+<!-- 6 -->
+<h2>6. split()</h2>
+<button onclick="ex6()">Executar</button>
+<p id="out6"></p>
+
+<!-- 7 -->
+<h2>7. Substring – Meses (substr)</h2>
+<input type="text" id="mes7" size="2" placeholder="1-12">
+<button onclick="ex7()">Mostrar</button>
+<p id="out7"></p>
+
+<!-- 8 -->
+<h2>8. Substring – Meses (substring)</h2>
+<input type="text" id="mes8" size="2" placeholder="1-12">
+<button onclick="ex8()">Mostrar</button>
+<p id="out8"></p>
+
+<!-- 9 -->
+<h2>9. Quebra de linha com \n</h2>
+<button onclick="ex9()">Executar</button>
+
+
+<script>
+// 1 - length
+function ex1() {
+    let nome = prompt("Digite seu nome", "Digite aqui");
+    document.getElementById("out1").innerHTML =
+        nome + " possui " + nome.length + " caracteres.";
+}
+
+// 2 - concat
+function ex2() {
+    let nome = prompt("Digite seu nome", "Digite aqui");
+    document.getElementById("out2").innerHTML =
+        nome.concat(" possui ", nome.length, " caracteres.");
+}
+
+// Função de apoio
+function mostraPartes(metodo, outID) {
+    let s = "programação";
+    let r =
+        metodo(s, 0, 3) + "<br>" +
+        metodo(s, 3, 8) + "<br>" +
+        metodo(s, 8, 11);
+    document.getElementById(outID).innerHTML = r;
+}
+
+// 3 - slice
+function ex3() {
+    mostraPartes((str,a,b)=>str.slice(a,b), "out3");
+}
+
+// 4 - substring
+function ex4() {
+    mostraPartes((str,a,b)=>str.substring(a,b), "out4");
+}
+
+// 5 - substr
+function ex5() {
+    let s = "programação";
+    let r =
+        s.substr(0,3) + "<br>" +
+        s.substr(3,5) + "<br>" +
+        s.substr(8,3);
+    document.getElementById("out5").innerHTML = r;
+}
+
+// 6 - split
+function ex6() {
+    let frase = "O meu computador possui processador Intel";
+    let partes = frase.split(" ", 3);
+
+    let r = "A frase possui " + partes.length + " palavras:<br><br>";
+    for (let i = 0; i < partes.length; i++)
+        r += "Palavra[" + i + "] = " + partes[i] + "<br>";
+
+    document.getElementById("out6").innerHTML = r;
+}
+
+// Função para meses
+const MESES = "JanFevMarAbrMaiJunJulAgoSetOutNovDez";
+
+// 7 - substr
+function ex7() {
+    let m = document.getElementById("mes7").value - 1;
+    document.getElementById("out7").innerHTML = MESES.substr(m*3, 3);
+}
+
+// 8 - substring
+function ex8() {
+    let m = document.getElementById("mes8").value - 1;
+    document.getElementById("out8").innerHTML = MESES.substring(m*3, m*3+3);
+}
+
+// 9 - \n
+function ex9() {
+    alert("ETEC Desenvolvimento de Sistemas\nProgramação Web I\nLinguagem JavaScript");
+}
+</script>
+
+</body>
+</html>
